@@ -5,10 +5,10 @@ FreshMart is a full-stack grocery e-commerce platform that allows users to brows
 Live Demo
 
 Frontend (Vercel):
-https://vercel.com/ayush-5735-s-projects5/freshmart
+Frontend (Vercel): https://freshmart-app-sand.vercel.app
 
 Backend (Render):
-https://freshmart-backend-mn43.onrender.com
+Backend (Render): https://freshmart-backend-mn43.onrender.com
 
 Features
 User Authentication
