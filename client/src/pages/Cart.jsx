@@ -118,7 +118,7 @@ const Cart = () => {
               >
                 <img
                   className="w-full h-full object-cover"
-                  src={`https://freshmart-v07o.onrender.com/images/${product.image[0]}`}
+                  src={`${import.meta.env.VITE_BACKEND_URL}/images/${product.image[0]}`}
                   alt={product.name}
                 />
               </div>
