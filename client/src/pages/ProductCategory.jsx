@@ -1,4 +1,3 @@
-
 import { categories } from "../assets/assets";
 import ProductCard from "../components/ProductCard";
 import { useAppContext } from "../context/AppContext";
@@ -8,13 +7,21 @@ const ProductCategory = () => {
   const { products } = useAppContext();
   const { category } = useParams();
 
+  const normalizedCategory = category?.trim().toLowerCase();
+
   const searchCategory = categories.find(
-    (item) => item.path.toLowerCase() === category
+    (item) => item.path.trim().toLowerCase() === normalizedCategory
   );
 
-  const filteredProducts = products.filter(
-    (product) => product.category.toLowerCase() === category
-  );
+  const filteredProducts = products.filter((product) => {
+    const productCategory = product.category?.trim().toLowerCase();
+
+    if (normalizedCategory === "organic-vegetables") {
+      return productCategory === "vegetables";
+    }
+
+    return productCategory === normalizedCategory;
+  });
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-white via-slate-100 to-white py-12 px-4 sm:px-8 md:px-16 lg:px-24">
@@ -23,6 +30,7 @@ const ProductCategory = () => {
           <h1 className="text-4xl font-bold text-gray-800 tracking-wider uppercase">
             {searchCategory.text}
           </h1>
+
           <span className="mt-2 md:mt-0 text-sm text-gray-500">
             {filteredProducts.length} items found
           </span>
@@ -31,8 +39,11 @@ const ProductCategory = () => {
 
       {filteredProducts.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-8">
-          {filteredProducts.map((product, index) => (
-            <ProductCard key={index} product={product} />
+          {filteredProducts.map((product) => (
+            <ProductCard
+              key={product._id}
+              product={product}
+            />
           ))}
         </div>
       ) : (
@@ -40,7 +51,10 @@ const ProductCategory = () => {
           <h2 className="text-2xl font-semibold text-gray-600 mb-2">
             No products found
           </h2>
-          <p className="text-gray-500">Try browsing a different category</p>
+
+          <p className="text-gray-500">
+            Try browsing a different category
+          </p>
         </div>
       )}
     </div>
